@@ -36,3 +36,10 @@ file {'/tmp/readme.txt':
   mode    => $file_mode,
 }
 ```
+
+```
+case $Facts[::operatingsystem]{
+  'centos':{ $version='1.2.3' }
+  'debian':{ $version='3.4.5' }
+  default: { fail("Module ${module_name} is not supported on ${::operatingsystem}") }
+```
